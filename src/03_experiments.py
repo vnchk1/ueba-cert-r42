@@ -273,33 +273,8 @@ def main():
                 "fig_case_AAF0535.png", "bytes_sent", "Исходящая почта, байт/сут",
                 thresholds["model"], logscale=True)
 
-    # --- Рисунок: конвейер ---
-    fig, ax = plt.subplots(figsize=(11, 3.6))
-    ax.axis("off")
-    boxes = [
-        ("Журналы событий\nlogon / email /\nhttp / device / LDAP", 0.01),
-        ("Агрегация\n«пользователь × день»\n(признаки темы + контекст)", 0.21),
-        ("Индивидуальный профиль\nскользящее окно 30 дней\nквантили q01/q50/q99", 0.41),
-        ("Аномальный балл\nвзвешенные превышения\nграниц + объяснение", 0.61),
-        ("Порог / ранжирование\nоповещение аналитику\n(+ MITRE ATT&CK)", 0.81),
-    ]
-    for text, x0 in boxes:
-        ax.add_patch(plt.Rectangle((x0, 0.25), 0.17, 0.55, fill=True,
-                                   facecolor="#eaf2fb", edgecolor=C_MODEL, lw=1.5))
-        ax.text(x0 + 0.085, 0.525, text, ha="center", va="center", fontsize=9.5)
-    for x0 in (0.18, 0.38, 0.58, 0.78):
-        ax.annotate("", xy=(x0 + 0.03, 0.525), xytext=(x0, 0.525),
-                    arrowprops=dict(arrowstyle="->", lw=1.5, color="#333333"))
-    ax.annotate("", xy=(0.495, 0.25), xytext=(0.695, 0.25),
-                arrowprops=dict(arrowstyle="->", lw=1.2, color="#2ca02c",
-                                connectionstyle="arc3,rad=0.35"))
-    ax.text(0.595, 0.06, "обновление профиля по окну (адаптация к дрейфу)",
-            ha="center", fontsize=9, color="#2ca02c")
-    ax.set_xlim(0, 1)
-    ax.set_ylim(0, 1)
-    fig.tight_layout()
-    fig.savefig(os.path.join(FIG_DIR, "fig_pipeline.png"))
-    plt.close(fig)
+    # Схема конвейера - только экспорт из schemes/fig_pipeline.drawio:
+    # matplotlib-версия затирала её кривой стрелкой поверх блоков.
 
     # --- Обоснование консервативности дневной разметки ---
     mal_daily = daily.merge(labels[["user", "day", "scenario"]], on=["user", "day"], how="inner")
